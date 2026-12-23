@@ -1,5 +1,7 @@
 # Build output
 PitBoard.app/
+.build/
+xcuserdata/
 
 # macOS
 .DS_Store

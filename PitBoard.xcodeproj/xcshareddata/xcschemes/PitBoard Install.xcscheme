@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme
+   LastUpgradeVersion = "2720"
+   version = "1.7">
+   <BuildAction
+      parallelizeBuildables = "YES"
+      buildImplicitDependencies = "YES">
+      <PostActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Install into Applications and open"
+               scriptText = "# Puts the app that was just built into /Applications and opens it from there.&#10;[ &quot;$CONFIGURATION&quot; = &quot;Release&quot; ] || exit 1&#10;mkdir -p &quot;$SRCROOT/.build&quot;&#10;exec &gt; &quot;$SRCROOT/.build/install.log&quot; 2&gt;&amp;1&#10;set -ex&#10;date&#10;APP=&quot;/Applications/PitBoard.app&quot;&#10;codesign --verify --strict &quot;$CODESIGNING_FOLDER_PATH&quot;&#10;rm -rf &quot;$APP.new&quot; &quot;$APP.old&quot;&#10;ditto &quot;$CODESIGNING_FOLDER_PATH&quot; &quot;$APP.new&quot;&#10;touch &quot;$APP.new&quot;&#10;running() { pgrep -f &quot;^$APP/Contents/MacOS/PitBoard&quot;; }&#10;kill $(running) || true&#10;for i in 1 2 3 4 5 6 7 8 9 10; do running || break; sleep 0.3; done&#10;if [ -d &quot;$APP&quot; ] &amp;&amp; ! mv &quot;$APP&quot; &quot;$APP.old&quot;; then&#10;  # macOS lets Xcode replace apps of other developers only with the user&apos;s permission.&#10;  rm -rf &quot;$APP.new&quot;&#10;  open &quot;$APP&quot;&#10;  echo &quot;NOT INSTALLED: allow Xcode in System Settings, Privacy &amp; Security, App Management, then try again.&quot;&#10;  exit 1&#10;fi&#10;mv &quot;$APP.new&quot; &quot;$APP&quot;&#10;rm -rf &quot;$APP.old&quot; || true&#10;open -n &quot;$APP&quot;&#10;echo installed&#10;">
+               <EnvironmentBuildable>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "BB0000020000000000000001"
+                     BuildableName = "PitBoard.app"
+                     BlueprintName = "PitBoard"
+                     ReferencedContainer = "container:PitBoard.xcodeproj">
+                  </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PostActions>
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "NO"
+            buildForRunning = "YES"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BB0000020000000000000001"
+               BuildableName = "PitBoard.app"
+               BlueprintName = "PitBoard"
+               ReferencedContainer = "container:PitBoard.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES">
+      <Testables>
+      </Testables>
+   </TestAction>
+   <LaunchAction
+      buildConfiguration = "Release"
+      selectedDebuggerIdentifier = ""
+      selectedLauncherIdentifier = "Xcode.IDEFoundation.Launcher.PosixSpawn"
+      launchStyle = "0"
+      useCustomWorkingDirectory = "NO"
+      ignoresPersistentStateOnLaunch = "NO"
+      debugDocumentVersioning = "YES"
+      debugServiceExtension = "internal"
+      allowLocationSimulation = "YES">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "BB0000020000000000000001"
+            BuildableName = "PitBoard.app"
+            BlueprintName = "PitBoard"
+            ReferencedContainer = "container:PitBoard.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
+   </LaunchAction>
+   <ProfileAction
+      buildConfiguration = "Release"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      savedToolIdentifier = ""
+      useCustomWorkingDirectory = "NO"
+      debugDocumentVersioning = "YES">
+   </ProfileAction>
+   <AnalyzeAction
+      buildConfiguration = "Debug">
+   </AnalyzeAction>
+   <ArchiveAction
+      buildConfiguration = "Release"
+      revealArchiveInOrganizer = "YES">
+   </ArchiveAction>
+</Scheme>
